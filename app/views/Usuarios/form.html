@@ -1,0 +1,63 @@
+#{extends 'main.html' /}
+#{set title:'Cadastrar Usuário' /}
+
+<style>
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    display: block;
+  }
+
+  input, select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+  }
+
+  button {
+    background: #009f4d;
+    color: white;
+    font-weight: bold;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #007f3d;
+  }
+</style>
+
+<form action="@{Usuarios.salvar}" method="POST">
+  <label>Nome Completo: *</label>
+  <input type="text" name="usuario.nome" required>
+
+  <label>E-mail: *</label>
+  <input type="email" name="usuario.email" required>
+
+  <label>Login: *</label>
+  <input type="text" name="usuario.login" required>
+
+  <label>Senha: *</label>
+  <input type="password" name="senha" required>
+
+  <label>Perfil: *</label>
+  <select name="usuario.perfil" required>
+    <option value="">-- Selecione --</option>
+    <option value="ADMINISTRADOR">Administrador</option>
+    <option value="ASSISTENTE">Assistente</option>
+  </select>
+
+  <button type="submit">Cadastrar</button>
+</form>
