@@ -8,7 +8,6 @@ import java.util.Formatter;
 
 @Entity
 public class Usuario extends Model {
-
     public String nome;
     public String email;
 
@@ -23,7 +22,6 @@ public class Usuario extends Model {
     @Enumerated(EnumType.STRING)
     public Status status;
 
-    // 🔹 Campo que estava faltando:
     @ManyToOne
     public Departamento departamento;
 

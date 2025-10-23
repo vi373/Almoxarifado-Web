@@ -301,71 +301,28 @@
 </style>
 
 <div class="container">
-  <h2>📋 Materiais Cadastrados</h2>
+ <h2 style="text-align:center;color:#004d40">📋 Materiais Cadastrados</h2>
 
-<!-- MENSAGEM DE ERRO -->
-#{if flash.error}
-<div style="background:#f8d7da;color:#721c24;padding:10px;border-radius:8px;margin:15px auto;text-align:center;width:80%;">
-    ${flash.error}
-</div>
-#{/if}
-
-<!-- FORMULÁRIO DE BUSCA -->
-<form action="@{Materiais.listar()}" method="GET" style="display:flex;gap:10px;align-items:center;justify-content:center;margin-bottom:25px;">
-    <input type="text" name="termo" placeholder="Digite o nome ou código do material" 
-           value="${termo}" style="flex:1;padding:10px;border-radius:6px;border:1px solid #ccc;max-width:400px;">
-    <button type="submit" style="background:#009c4c;color:white;padding:10px 18px;border:none;border-radius:6px;cursor:pointer;">
-        🔍 Buscar
-    </button>
+<form action="@{Materiais.listar()}" method="GET" style="display:flex;gap:8px;max-width:800px;margin:0 auto 18px;">
+  <input type="text" name="termo" placeholder="Nome ou código" value="${termo}" style="flex:1;padding:10px;border-radius:6px;border:1px solid #ccc">
+  <button type="submit" style="background:#009f4d;color:#fff;padding:10px 14px;border-radius:6px;border:none">🔍 Buscar</button>
 </form>
 
-
-            </button>
-        </form>
+<div style="max-width:900px;margin:0 auto;">
+  #{list items: materiais, as:'m'}
+    <div style="padding:12px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div style="font-weight:bold;color:#004d40">${m.nome}</div>
+        <div style="color:#666">Código: <strong>${m.codigo}</strong> • Categoria: ${m.categoria}</div>
+      </div>
+      <div>
+        <span style="display:inline-block;padding:6px 10px;border-radius:12px;background:#e8f5e8;color:#2e7d32;margin-right:8px">${m.quantidade}</span>
+        <a href="@{Materiais.editar(m.id)}" style="text-decoration:none;background:#ffc107;padding:6px 10px;border-radius:8px;color:#000;margin-right:6px">✏️ Editar</a>
+        <a href="@{Materiais.remover(m.id)}" onclick="return confirm('Confirma exclusão?')" style="text-decoration:none;background:#dc3545;padding:6px 10px;border-radius:8px;color:#fff">Excluir</a>
+      </div>
     </div>
-
-    <div class="materials-list">
-    #{list items: materiais, as:'m'}
-       <div class="material-item">
-    <div class="material-info">
-        <strong>${m.nome}</strong><br>
-        Código: <strong>${m.codigo}</strong><br>
-        Categoria: <strong>${m.categoria}</strong><br>
-
-        <!-- BOTÃO EDITAR VISÍVEL APENAS PARA ADMIN -->
-        #{if session.get("perfil") == 'ADMINISTRADOR'}
-        <a href="@{Materiais.editar(m.id)}" 
-           style="background:#ffc107;color:#000;padding:6px 12px;border-radius:6px;text-decoration:none;margin-top:8px;display:inline-block;">
-           ✏️ Editar
-        </a>
-        #{/if}
-    </div>
-</div>
-
-            </div>
-        </div>
-    #{/list}
-</div>
-
-<div class="material-details">
-<strong>Código:</strong> <span class="material-code">${m.codigo}</span><br>
-<strong>Categoria:</strong>
-<span class="category-label">
-#{if m.categoria}
-${m.categoria.replace('_', ' ').toLowerCase()}
-#{/if}
-#{else}
-Não informada
-#{/else}
-</span><br>
-    <div class="navigation-buttons">
-        <a class="btn-green" href="@{Materiais.form}">
-            <span class="icon">➕</span>
-            Cadastrar Novo Material
-        </a>
-        <a class="btn-secondary" href="@{Application.index}">
-            <span class="icon">🏠</span>
-            Página Inicial
-        </a>
-    </div>
+  #{/list}
+  #{else}
+    <div style="text-align:center;padding:40px;color:#666">Nenhum material encontrado.</div>
+  #{/else}
 </div>

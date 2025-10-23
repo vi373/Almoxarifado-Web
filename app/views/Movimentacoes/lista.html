@@ -1,0 +1,26 @@
+#{extends 'main.html' /}
+#{set title:'Movimentações' /}
+
+<h2 style="text-align:center;color:#004d40">📑 Movimentações</h2>
+
+<div style="max-width:900px;margin:0 auto;">
+  <table style="width:100%;border-collapse:collapse">
+    <thead>
+      <tr style="background:#f1f1f1"><th>Data</th><th>Material</th><th>Tipo</th><th>Quantidade</th><th>Obs</th></tr>
+    </thead>
+    <tbody>
+      #{list items:movs, as:'m'}
+        <tr>
+          <td>${m.dataMovimentacao.format("dd/MM/yyyy HH:mm")}</td>
+          <td>${m.material?.nome}</td>
+          <td>${m.tipo}</td>
+          <td>${m.quantidade}</td>
+          <td>${m.observacao}</td>
+        </tr>
+      #{/list}
+      #{else}
+        <tr><td colspan="5" style="text-align:center;padding:20px;color:#666">Nenhuma movimentação registrada.</td></tr>
+      #{/else}
+    </tbody>
+  </table>
+</div>

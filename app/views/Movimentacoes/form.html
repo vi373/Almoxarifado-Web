@@ -1,0 +1,35 @@
+#{extends 'main.html' /}
+#{set title:'Nova Movimentação' /}
+
+<h2 style="text-align:center;color:#006b3c">🔁 Nova Movimentação</h2>
+
+#{if flash.error}
+  <div style="background:#f8d7da;color:#721c24;padding:10px;border-radius:6px;margin-bottom:10px;text-align:center">${flash.error}</div>
+#{/if}
+#{if flash.success}
+  <div style="background:#d4edda;color:#155724;padding:10px;border-radius:6px;margin-bottom:10px;text-align:center">${flash.success}</div>
+#{/if}
+
+<form action="@{Movimentacoes.salvar}" method="post" style="max-width:700px;margin:0 auto">
+  <label>Material:</label>
+  <select name="m.material.id" required style="width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;margin:6px 0">
+    <option value="">-- Selecione --</option>
+    #{list items:materiais, as:'mat'}
+      <option value="${mat.id}">${mat.nome} (estoque: ${mat.quantidade})</option>
+    #{/list}
+  </select>
+
+  <label>Tipo:</label>
+  <select name="m.tipo" required style="width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;margin:6px 0">
+    <option value="ENTRADA">ENTRADA</option>
+    <option value="SAIDA">SAÍDA</option>
+  </select>
+
+  <label>Quantidade:</label>
+  <input type="number" name="m.quantidade" required style="width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;margin:6px 0">
+
+  <label>Observação:</label>
+  <textarea name="m.observacao" style="width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;margin:6px 0"></textarea>
+
+  <button type="submit" style="width:100%;background:#009f4d;color:#fff;padding:12px;border-radius:8px;border:none;font-weight:bold">Registrar Movimentação</button>
+</form>

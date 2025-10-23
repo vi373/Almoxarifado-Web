@@ -19,3 +19,4 @@ public class Departamento extends Model {
         return nome + (ramal != null ? " (" + ramal + ")" : "");
     }
 }
+

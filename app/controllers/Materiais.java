@@ -2,6 +2,7 @@ package controllers;
 
 import models.Material;
 import play.mvc.Controller;
+import java.util.List;
 
 public class Materiais extends Controller {
 
@@ -10,30 +11,32 @@ public class Materiais extends Controller {
     }
 
     public static void salvar(Material material) {
-        // Validação simples dos campos obrigatórios
         validation.required(material.nome).message("O nome do material é obrigatório.");
         validation.required(material.categoria).message("A categoria é obrigatória.");
         validation.required(material.codigo).message("O código é obrigatório.");
         validation.min(material.quantidade, 1).message("A quantidade deve ser maior que zero.");
 
-        // Se houver erros, volta para o formulário com a mensagem
         if (validation.hasErrors()) {
             flash.error("Formulário possui erros");
-            params.flash(); // mantém o que foi digitado
+            params.flash();
             validation.keep();
             render("Materiais/form.html", material);
         }
 
-        // Salva no banco
         material.save();
-
         flash.success("Material cadastrado com sucesso!");
-        listar();
+        listar(null);
     }
 
-    public static void listar() {
-        java.util.List<Material> materiais = Material.findAll();
-        render(materiais);
+    public static void listar(String termo) {
+        List<Material> materiais;
+        if (termo == null || termo.trim().isEmpty()) {
+            materiais = Material.find("status = ?1", models.Status.ATIVO).fetch();
+        } else {
+            materiais = Material.find("(lower(nome) like ?1 or lower(codigo) like ?1) and status = ?2",
+                    "%" + termo.toLowerCase() + "%", models.Status.ATIVO).fetch();
+        }
+        render(materiais, termo);
     }
 
     public static void editar(Long id) {
@@ -44,11 +47,12 @@ public class Materiais extends Controller {
     public static void remover(Long id) {
         Material material = Material.findById(id);
         if (material != null) {
-            material.delete();
+            material.status = models.Status.INATIVO;
+            material.save();
             flash.success("Material removido com sucesso!");
         } else {
             flash.error("Material não encontrado.");
         }
-        listar();
+        listar(null);
     }
 }

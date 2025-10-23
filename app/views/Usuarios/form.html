@@ -39,25 +39,25 @@
   }
 </style>
 
-<form action="@{Usuarios.salvar}" method="POST">
+<form action="@{Usuarios.salvar}" method="POST" style="max-width:480px;margin:0 auto">
   <label>Nome Completo: *</label>
-  <input type="text" name="usuario.nome" required>
+  <input type="text" name="usuario.nome" required style="width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;margin:6px 0">
 
   <label>E-mail: *</label>
-  <input type="email" name="usuario.email" required>
+  <input type="email" name="usuario.email" required style="width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;margin:6px 0">
 
   <label>Login: *</label>
-  <input type="text" name="usuario.login" required>
+  <input type="text" name="usuario.login" required style="width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;margin:6px 0">
 
   <label>Senha: *</label>
-  <input type="password" name="senha" required>
+  <input type="password" name="senha" required style="width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;margin:6px 0">
 
   <label>Perfil: *</label>
-  <select name="usuario.perfil" required>
+  <select name="usuario.perfil" required style="width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;margin:6px 0">
     <option value="">-- Selecione --</option>
     <option value="ADMINISTRADOR">Administrador</option>
     <option value="ASSISTENTE">Assistente</option>
   </select>
 
-  <button type="submit">Cadastrar</button>
+  <button type="submit" style="width:100%;background:#009f4d;color:#fff;padding:12px;border-radius:8px;border:none;font-weight:bold">Cadastrar</button>
 </form>

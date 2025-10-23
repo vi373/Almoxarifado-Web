@@ -1,0 +1,27 @@
+#{extends 'main.html' /}
+#{set title:'Cadastrar Fornecedor' /}
+
+<h2 style="text-align:center;color:#006b3c">🏷️ Cadastrar Fornecedor</h2>
+
+#{if flash.error}
+  <div style="background:#f8d7da;color:#721c24;padding:10px;border-radius:6px;margin-bottom:10px;text-align:center">${flash.error}</div>
+#{/if}
+#{if flash.success}
+  <div style="background:#d4edda;color:#155724;padding:10px;border-radius:6px;margin-bottom:10px;text-align:center">${flash.success}</div>
+#{/if}
+
+<form action="@{Fornecedores.salvar}" method="post" style="max-width:700px;margin:0 auto">
+  <label>Nome:</label>
+  <input type="text" name="f.nome" value="${f?.nome}" required style="width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;margin:6px 0">
+
+  <label>E-mail:</label>
+  <input type="email" name="f.email" value="${f?.email}" required style="width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;margin:6px 0">
+
+  <label>Telefone:</label>
+  <input type="text" name="f.telefone" value="${f?.telefone}" style="width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;margin:6px 0">
+
+  <label>CNPJ/CPF:</label>
+  <input type="text" name="f.cnpj" value="${f?.cnpj}" style="width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;margin:6px 0">
+
+  <button type="submit" style="width:100%;background:#009f4d;color:#fff;padding:12px;border-radius:8px;border:none;font-weight:bold">Salvar Fornecedor</button>
+</form>

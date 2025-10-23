@@ -1,22 +1,52 @@
-# Routes
-# This file defines all application routes (Higher priority routes first)
-# ~~~~
+# ======================================
+# ROUTES - SISTEMA DE ALMOXARIFADO
+# Adaptado do modelo de Veterinária
+# Mantém o mesmo design verde e estrutura
+# ======================================
 
-# Home
-GET     /                       Application.index
-GET     /bemvindo               Application.bemVindo
+# --- Página inicial ---
+GET     /                                   controllers.Application.index()
+GET     /home                               controllers.Application.home()
 
-GET     /usuarios/cadastrar     Usuarios.form
-POST    /usuarios/salvar        Usuarios.salvar
+# --- LOGIN / LOGOUT / CADASTRO ---
+GET     /login                              controllers.Logins.form()
+POST    /login                              controllers.Logins.logar(login, senha)
+GET     /logout                             controllers.Logins.logout()
+GET     /logins/cadastro                    controllers.Logins.cadastro()
+POST    /logins/cadastrar                   controllers.Logins.cadastrar(nome, email, login, senha, perfil)
 
-GET     /login                  Logins.form
-POST    /autenticar             Logins.autenticar
-GET     /logout                 Logins.logout
+# --- USUÁRIOS ---
+GET     /usuarios/novo                      controllers.Usuarios.form()
+POST    /usuarios/salvar                    controllers.Usuarios.salvar(usuario, senha)
 
-GET     /materiais/cadastrar    Materiais.form
-POST    /materiais/salvar       Materiais.salvar
-GET     /materiais/listar       Materiais.listar
-GET     /materiais/editar/{id}  Materiais.editar
-GET     /materiais/remover/{id} Materiais.remover
+# --- MATERIAIS ---
+GET     /materiais                          controllers.Materiais.listar(termo)
+GET     /materiais/novo                     controllers.Materiais.form(object)
+POST    /materiais/salvar                   controllers.Materiais.salvar(material)
+GET     /materiais/editar/{id}              controllers.Materiais.editar(id)
+GET     /materiais/remover/{id}             controllers.Materiais.remover(id)
 
-GET     /public/                staticDir:public
+# --- FORNECEDORES ---
+GET     /fornecedores                       controllers.Fornecedores.listar(termo)
+GET     /fornecedores/novo                  controllers.Fornecedores.form()
+POST    /fornecedores/salvar                controllers.Fornecedores.salvar(f)
+GET     /fornecedores/editar/{id}           controllers.Fornecedores.editar(id)
+GET     /fornecedores/remover/{id}          controllers.Fornecedores.remover(id)
+
+# --- MOVIMENTAÇÕES (ENTRADAS/SAÍDAS) ---
+GET     /movimentacoes                      controllers.Movimentacoes.listar()
+GET     /movimentacoes/novo                 controllers.Movimentacoes.form()
+POST    /movimentacoes/salvar               controllers.Movimentacoes.salvar(m)
+
+# --- SEGURANÇA (FILTRO DE LOGIN) ---
+*       /secure/*                           controllers.Seguranca.verificarLogin()
+
+# --- BANCO DE DADOS ADMIN (Play Framework default) ---
+GET     /@db                                module:crud
+*       /admin                              module:crud
+
+# --- ASSETS / PUBLIC FILES ---
+GET     /public/{path}                      staticDir:public
+
+# --- ERRO 404 / DEFAULT ---
+GET     /*path                              controllers.Application.index()

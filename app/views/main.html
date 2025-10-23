@@ -1,27 +1,59 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
 <head>
-    <title>#{get 'title' /}</title>
-    <meta charset="${_response_encoding}">
-    <style>
-        body { font-family: Arial, sans-serif; margin:0; padding:0;
-               background: linear-gradient(to right,#00a851,#00e676); }
-        .container { max-width:1000px; margin:20px auto; padding:10px; }
-    </style>
+  <meta charset="utf-8">
+  <title>${title}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      background: linear-gradient(to right, #00a851, #00e676);
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .topbar {
+      background: rgba(255,255,255,0.06);
+      padding: 12px 20px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      color:white;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 20px auto;
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+    a.nav-btn {
+      background:transparent;
+      border:2px solid rgba(255,255,255,0.18);
+      color:white;
+      padding:8px 12px;
+      border-radius:8px;
+      text-decoration:none;
+      margin-left:8px;
+    }
+    footer { text-align:center; padding:10px; color:#fff; }
+  </style>
+  #{doLayout}
 </head>
 <body>
-    <div class="container">
-        #{if flash.error}
-          <div style="background:#f8d7da;color:#721c24;padding:10px;border-radius:4px;margin-bottom:10px;">
-              ${flash.error}
-          </div>
-        #{/if}
-        #{if flash.success}
-          <div style="background:#d4edda;color:#155724;padding:10px;border-radius:4px;margin-bottom:10px;">
-              ${flash.success}
-          </div>
-        #{/if}
-        #{doLayout /}
+  <div class="topbar">
+    <div><strong>Almoxarifado</strong></div>
+    <div>
+      <a class="nav-btn" href="@{Application.index}">Início</a>
+      <a class="nav-btn" href="@{Materiais.listar()}">Materiais</a>
+      <a class="nav-btn" href="@{Fornecedores.listar()}">Fornecedores</a>
+      <a class="nav-btn" href="@{Movimentacoes.listar()}">Movimentações</a>
+      <a class="nav-btn" href="@{Logins.form}">Login</a>
     </div>
+  </div>
+  <div class="container">
+    #{getActionText}
+  </div>
+  <footer>© Sistema Almoxarifado</footer>
 </body>
 </html>

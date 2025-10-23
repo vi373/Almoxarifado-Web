@@ -1,0 +1,20 @@
+#{extends 'main.html' /}
+#{set title:'Login' /}
+
+<div style="max-width:420px;margin:0 auto">
+  <h2 style="color:#004d40;text-align:center">🔑 Login</h2>
+
+  #{if flash.error}
+    <div style="background:#f8d7da;color:#721c24;padding:10px;border-radius:6px;margin-bottom:10px;">${flash.error}</div>
+  #{/if}
+  #{if flash.success}
+    <div style="background:#d4edda;color:#155724;padding:10px;border-radius:6px;margin-bottom:10px;">${flash.success}</div>
+  #{/if}
+
+  <form action="@{Logins.logar}" method="post">
+    <input type="text" name="login" placeholder="Login" style="width:100%;padding:10px;margin:8px 0;border-radius:6px;border:1px solid #ccc" required>
+    <input type="password" name="senha" placeholder="Senha" style="width:100%;padding:10px;margin:8px 0;border-radius:6px;border:1px solid #ccc" required>
+    <button type="submit" style="width:100%;background:#00c853;color:#fff;padding:12px;border-radius:8px;border:none;font-weight:bold">Entrar</button>
+  </form>
+  <p style="text-align:center;margin-top:8px"><a href="@{Logins.cadastro}">Ainda não tem cadastro?</a></p>
+</div>

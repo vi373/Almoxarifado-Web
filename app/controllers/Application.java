@@ -7,7 +7,8 @@ public class Application extends Controller {
         render();
     }
 
-    public static void bemVindo() {
+    public static void home() {
+        // página principal personalizada
         render();
     }
 }

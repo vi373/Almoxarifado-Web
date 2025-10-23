@@ -1,0 +1,26 @@
+#{extends 'main.html' /}
+#{set title:'Cadastro' /}
+
+<div style="max-width:480px;margin:0 auto">
+  <h2 style="color:#004d40;text-align:center">📝 Cadastro</h2>
+
+  #{if flash.error}
+    <div style="background:#f8d7da;color:#721c24;padding:10px;border-radius:6px;margin-bottom:10px;">${flash.error}</div>
+  #{/if}
+  #{if flash.success}
+    <div style="background:#d4edda;color:#155724;padding:10px;border-radius:6px;margin-bottom:10px;">${flash.success}</div>
+  #{/if}
+
+  <form action="@{Logins.cadastrar}" method="post">
+    <input type="text" name="nome" placeholder="Nome completo" required style="width:100%;padding:10px;margin:8px 0;border-radius:6px;border:1px solid #ccc">
+    <input type="email" name="email" placeholder="E-mail" required style="width:100%;padding:10px;margin:8px 0;border-radius:6px;border:1px solid #ccc">
+    <input type="text" name="login" placeholder="Login" required style="width:100%;padding:10px;margin:8px 0;border-radius:6px;border:1px solid #ccc">
+    <input type="password" name="senha" placeholder="Senha" required minlength="4" style="width:100%;padding:10px;margin:8px 0;border-radius:6px;border:1px solid #ccc">
+    <select name="perfil" required style="width:100%;padding:10px;margin:8px 0;border-radius:6px;border:1px solid #ccc">
+      <option value="">Selecione o perfil</option>
+      <option value="ADMINISTRADOR">Administrador</option>
+      <option value="ASSISTENTE">Assistente</option>
+    </select>
+    <button type="submit" style="width:100%;background:#00c853;color:#fff;padding:12px;border-radius:8px;border:none;font-weight:bold">Cadastrar</button>
+  </form>
+</div>
